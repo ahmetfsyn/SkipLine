@@ -1,0 +1,9 @@
+<Solution>
+  <Folder Name="/Services/" />
+  <Folder Name="/Services/Product/">
+    <Project Path="Services/Product/SkipLine.Services.Product.Application/SkipLine.Services.Product.Application.csproj" />
+    <Project Path="Services/Product/SkipLine.Services.Product.Domain/SkipLine.Services.Product.Domain.csproj" />
+    <Project Path="Services/Product/SkipLine.Services.Product.Infrastructure/SkipLine.Services.Product.Infrastructure.csproj" />
+    <Project Path="Services/Product/SkipLine.Services.Product.WebApi/SkipLine.Services.Product.WebApi.csproj" />
+  </Folder>
+</Solution>
