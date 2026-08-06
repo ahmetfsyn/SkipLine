@@ -1,0 +1,36 @@
+
+using MediatR;
+using SkipLine.Services.Product.Domain.Exceptions;
+using SkipLine.Services.Product.Domain.Products;
+
+// Namespace cakıstıgı için alias tanımladık ProductEntity.Create() static methodunu kullanabilmek için.
+using ProductEntity = SkipLine.Services.Product.Domain.Products.Product;
+
+namespace SkipLine.Services.Product.Application.Features.Products.Commands;
+
+public class CreateProductCommandHandler(
+IProductRepository productRepository
+) : IRequestHandler<CreateProductCommand, Guid>
+{
+    public async Task<Guid> Handle(CreateProductCommand request, CancellationToken cancellationToken)
+    {
+        // 1. Domain kuralı kontrolü (Örn: Aynı isimde ürün var mı?)
+        var exists = await productRepository.ExistsByNameAsync(request.Name, cancellationToken);
+        if (exists)
+        {
+            throw new DuplicateProductNameException(request.Name);
+        }
+
+        // 2. Domain nesnesini oluşturma (Rich Domain Model / Factory Method)
+        var product = ProductEntity.Create(
+            request.Name,
+            request.Stock,
+            request.Price
+        );
+
+        // 3. Veritabanı ekleme sözleşmesini çağırma
+        await productRepository.AddAsync(product, cancellationToken);
+
+        return product.Id;
+    }
+}

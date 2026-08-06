@@ -1,5 +1,6 @@
-namespace SkipLine.Services.Product.Domain.Products;
+using SkipLine.Services.Product.Domain.Exceptions;
 
+namespace SkipLine.Services.Product.Domain.Products;
 
 public class Product : BaseEntity
 {
@@ -7,14 +8,22 @@ public class Product : BaseEntity
     public int Stock { get; private set; }
     public decimal Price { get; private set; }
 
-    public Product(string name, int stock, decimal price)
+    // 1. EF Core veritabanından veri okurken bu parametresiz constructor'ı kullanır.
+    private Product() { }
+
+    // 2. Yapıcı metodu private yaparak dışarıdan "new Product(...)" kullanımını engelliyoruz.
+    private Product(string name, int stock, decimal price)
     {
         SetName(name);
         SetPrice(price);
         SetStock(stock);
-
     }
 
+    // 3. Static Factory Method: Yeni ürün oluşturmanın tek geçerli yolu
+    public static Product Create(string name, int stock, decimal price)
+    {
+        return new Product(name, stock, price);
+    }
 
     public void AddStock(int amount)
     {
@@ -54,24 +63,24 @@ public class Product : BaseEntity
     private void SetName(string name)
     {
         if (string.IsNullOrWhiteSpace(name))
-            // throw new InvalidProductDataException("Ürün adı boş olamaz.");
+            throw new InvalidProductDataException("Ürün adı boş olamaz.");
 
-            Name = name;
+        Name = name;
     }
 
     private void SetPrice(decimal price)
     {
         if (price < 0)
-            // throw new InvalidProductDataException("Ürün fiyatı negatif olamaz.");
+            throw new InvalidProductDataException("Ürün fiyatı negatif olamaz.");
 
-            Price = price;
+        Price = price;
     }
 
     private void SetStock(int stock)
     {
         if (stock < 0)
-            // throw new InvalidProductDataException("Stok miktarı negatif olamaz.");
+            throw new InvalidProductDataException("Stok miktarı negatif olamaz.");
 
-            Stock = stock;
+        Stock = stock;
     }
 }

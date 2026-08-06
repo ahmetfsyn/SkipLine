@@ -1,7 +1,16 @@
 
 
-namespace SkipLine.Services.Product.Domain.Products
+namespace SkipLine.Services.Product.Domain.Exceptions
 {
+
+    public class DuplicateProductNameException : DomainException
+    {
+        public DuplicateProductNameException(string productName) : base(
+            $"'{productName}' adlı ürün zaten var.", 409)
+        {
+        }
+    }
+
     public class ProductNotFoundException : DomainException
     {
         public ProductNotFoundException(Guid productId)
