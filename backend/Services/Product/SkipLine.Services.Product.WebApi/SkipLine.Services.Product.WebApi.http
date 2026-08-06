@@ -1,0 +1,6 @@
+@SkipLine.Services.Product.WebApi_HostAddress = http://localhost:5035
+
+GET {{SkipLine.Services.Product.WebApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
