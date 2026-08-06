@@ -1,0 +1,69 @@
+## ==========================================
+## 1. VS Code Özel Ayarları (VS Code Specific)
+## ==========================================
+# VS Code kişisel geçmiş ve eklenti önbellekleri
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# OmniSharp ve C# Dev Kit Önbellekleri
+.omnisharp/
+.ionide/
+
+## ==========================================
+## 2. .NET Core & Derleme Çıktıları (Build Outputs)
+## ==========================================
+[Bb]in/
+[Oo]bj/
+out/
+build/
+*.dll
+*.exe
+*.pdb
+*.cache
+*.user
+*.userosv
+*.suo
+
+# Visual Studio arka plan klasörü (C# Dev Kit bazen oluşturur)
+.vs/
+
+## ==========================================
+## 3. Gizli Bilgiler ve Bağlantı Cümleleri (Secrets & Env)
+## ==========================================
+appsettings.Secrets.json
+appsettings.Local.json
+*.local.json
+.env
+.env.local
+.env.*.local
+
+## ==========================================
+## 4. Test ve Kod Kapsama Çıktıları (Test Results)
+## ==========================================
+TestResults/
+*.trx
+*.coverage
+*.coveragexml
+coverage/
+
+## ==========================================
+## 5. NuGet Paket Önbellekleri
+## ==========================================
+*.nupkg
+*.snupkg
+packages/
+*.nuget.props
+*.nuget.targets
+
+## ==========================================
+## 6. İşletim Sistemi Dosyaları (OS Generated)
+## ==========================================
+.DS_Store
+.DS_Store?
+ehthumbs.db
+Icon?
+Thumbs.db
