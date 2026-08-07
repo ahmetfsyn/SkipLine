@@ -6,6 +6,8 @@ namespace SkipLine.Services.Product.Domain.Products
     {
         Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
 
+        IQueryable<Product> GetAllAsNoTracking();
+
         Task AddAsync(Product product, CancellationToken cancellationToken = default);
 
         void Update(Product product);
