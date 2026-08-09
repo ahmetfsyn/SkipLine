@@ -52,6 +52,15 @@ public class Product : BaseEntity
         UpdatedAt = DateTime.UtcNow;
     }
 
+    public void UpdateDetails(string name, decimal price, int stock)
+    {
+        SetName(name);
+        SetPrice(price);
+        SetStock(stock);
+
+        UpdatedAt = DateTime.UtcNow;
+    }
+
     public void UpdatePrice(decimal newPrice)
     {
         SetPrice(newPrice);

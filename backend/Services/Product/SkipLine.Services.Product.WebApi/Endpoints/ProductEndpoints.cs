@@ -3,59 +3,80 @@ using Microsoft.AspNetCore.OData.Query;
 using SkipLine.Services.Product.Application.Features.Products.Commands;
 using SkipLine.Services.Product.Application.Features.Products.Dtos;
 using SkipLine.Services.Product.Application.Features.Products.Queries;
+using SkipLine.Services.Product.WebApi.Endpoints.Requests;
 
-namespace SkipLine.Services.Product.WebApi.Endpoints
+namespace SkipLine.Services.Product.WebApi.Endpoints;
+
+public static class ProductEndpoints
 {
-    public static class ProductEndpoints
+    public static void MapProductEndpoints(this IEndpointRouteBuilder app)
     {
+        var group = app.MapGroup("/api/products")
+                       .WithTags("Products");
 
-        // todo : update ve delete endpointini ve handlerlarını implemente et.
-        public static void MapProductEndpoints(this IEndpointRouteBuilder app)
-        {
-            var group = app.MapGroup("/api/products")
-                           .WithTags("Products");
-
-
-            group.MapGet("/{id:guid}", async (
-
+        // DELETE: /api/products/{id}
+        group.MapDelete("/{id:guid}", async (
             Guid id,
-             IMediator mediator,
-                CancellationToken cancellationToken
-            ) =>
-            {
-                var productDto = await mediator.Send(new GetProductByIdQuery(id), cancellationToken);
+            IMediator mediator,
+            CancellationToken cancellationToken
+        ) =>
+        {
+            await mediator.Send(new DeleteProductCommand(id), cancellationToken);
 
-                return productDto is not null
-                        ? Results.Ok(productDto)
-                        : Results.NotFound();
-            });
+            return Results.NoContent();
+        });
 
+        // PUT: /api/products/{id}
+        group.MapPut("/{id:guid}", async (
+            Guid id,
+            UpdateProductRequest request,
+            IMediator mediator,
+            CancellationToken cancellationToken
+        ) =>
+        {
+            await mediator.Send(new UpdateProductCommand(id, request.Name, request.Price, request.Stock), cancellationToken);
 
-            group.MapPost("/", async (
-             IMediator mediator,
-CreateProductCommand command,
- CancellationToken cancellationToken
-            ) =>
-            {
-                var productId = await mediator.Send(command, cancellationToken);
+            return Results.NoContent();
+        });
 
-                return Results.Created($"/api/products/{productId}", productId);
-            });
+        // GET: /api/products/{id}
+        group.MapGet("/{id:guid}", async (
+            Guid id,
+            IMediator mediator,
+            CancellationToken cancellationToken
+        ) =>
+        {
+            var productDto = await mediator.Send(new GetProductByIdQuery(id), cancellationToken);
 
-            // GET: /api/products
-            group.MapGet("/", async (
-                IMediator mediator,
-                ODataQueryOptions<ProductDto> queryOptions, // Minimal API doğrudan OData parametrelerini yakalar
-                CancellationToken cancellationToken) =>
-            {
-                // 1. Veritabanına henüz gitmeyen ham IQueryable
-                var queryable = await mediator.Send(new GetProductsQuery(), cancellationToken);
+            return productDto is not null
+                ? Results.Ok(productDto)
+                : Results.NotFound();
+        });
 
-                // 2. HTTP isteğindeki $filter, $orderby vb. sorguyu EF Core SQL'ine dönüştürür
-                var filteredResult = queryOptions.ApplyTo(queryable);
+        // POST: /api/products
+        group.MapPost("/", async (
+            CreateProductCommand command,
+            IMediator mediator,
+            CancellationToken cancellationToken
+        ) =>
+        {
+            var productId = await mediator.Send(command, cancellationToken);
 
-                return Results.Ok(filteredResult);
-            });
-        }
+            return Results.Created($"/api/products/{productId}", productId);
+        });
+
+        // GET: /api/products (OData Destekli)
+        group.MapGet("/", async (
+            IMediator mediator,
+            ODataQueryOptions<ProductDto> queryOptions,
+            CancellationToken cancellationToken
+        ) =>
+        {
+            var queryable = await mediator.Send(new GetProductsQuery(), cancellationToken);
+
+            var filteredResult = queryOptions.ApplyTo(queryable);
+
+            return Results.Ok(filteredResult);
+        });
     }
 }
