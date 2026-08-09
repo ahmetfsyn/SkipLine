@@ -1,7 +1,6 @@
 ## ==========================================
-## 1. VS Code Özel Ayarları (VS Code Specific)
+## 1. VS Code & IDE Özel Ayarları
 ## ==========================================
-# VS Code kişisel geçmiş ve eklenti önbellekleri
 .vscode/*
 !.vscode/settings.json
 !.vscode/tasks.json
@@ -9,12 +8,41 @@
 !.vscode/extensions.json
 *.code-workspace
 
-# OmniSharp ve C# Dev Kit Önbellekleri
+# OmniSharp ve C# Dev Kit
 .omnisharp/
 .ionide/
+.vs/
 
 ## ==========================================
-## 2. .NET Core & Derleme Çıktıları (Build Outputs)
+## 2. Frontend / React Vite (web/ Klasörü)
+## ==========================================
+# Bağımlılıklar
+web/node_modules/
+**/node_modules/
+.pnpm-store/
+.yarn/
+!.yarn/patches
+!.yarn/plugins
+!.yarn/releases
+
+# Vite Derleme ve Önbellek Çıktıları
+web/dist/
+web/dist-ssr/
+web/.vite/
+**/dist/
+**/.vite/
+
+# Frontend Log ve Önbellek Dosyaları
+web/npm-debug.log*
+web/yarn-debug.log*
+web/yarn-error.log*
+web/pnpm-debug.log*
+.eslintcache
+.stylelintcache
+*.tsbuildinfo
+
+## ==========================================
+## 3. .NET Core & Backend Derleme Çıktıları
 ## ==========================================
 [Bb]in/
 [Oo]bj/
@@ -28,31 +56,32 @@ build/
 *.userosv
 *.suo
 
-# Visual Studio arka plan klasörü (C# Dev Kit bazen oluşturur)
-.vs/
-
 ## ==========================================
-## 3. Gizli Bilgiler ve Bağlantı Cümleleri (Secrets & Env)
+## 4. Gizli Bilgiler & Çevre Değişkenleri (Secrets & Env)
 ## ==========================================
+# Backend Secrets
 appsettings.Secrets.json
 appsettings.Local.json
 *.local.json
+
+# Frontend Env Dosyaları (web/ içindekiler dahil)
 .env
 .env.local
+.env.development.local
+.env.test.local
+.env.production.local
 .env.*.local
+web/.env*
+!web/.env.example
 
 ## ==========================================
-## 4. Test ve Kod Kapsama Çıktıları (Test Results)
+## 5. Test ve Paket Önbellekleri
 ## ==========================================
 TestResults/
 *.trx
 *.coverage
 *.coveragexml
 coverage/
-
-## ==========================================
-## 5. NuGet Paket Önbellekleri
-## ==========================================
 *.nupkg
 *.snupkg
 packages/
@@ -60,7 +89,7 @@ packages/
 *.nuget.targets
 
 ## ==========================================
-## 6. İşletim Sistemi Dosyaları (OS Generated)
+## 6. İşletim Sistemi Dosyaları
 ## ==========================================
 .DS_Store
 .DS_Store?

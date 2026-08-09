@@ -8,6 +8,8 @@ namespace SkipLine.Services.Product.WebApi.Endpoints
 {
     public static class ProductEndpoints
     {
+
+        // todo : update ve delete endpointini ve handlerlarını implemente et.
         public static void MapProductEndpoints(this IEndpointRouteBuilder app)
         {
             var group = app.MapGroup("/api/products")
