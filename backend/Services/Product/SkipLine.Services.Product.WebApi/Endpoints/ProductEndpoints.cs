@@ -12,7 +12,7 @@ public static class ProductEndpoints
     public static void MapProductEndpoints(this IEndpointRouteBuilder app)
     {
         var group = app.MapGroup("/api/products")
-                       .WithTags("Products");
+                       .WithTags("Products").RequireRateLimiting("fixed");
 
         // DELETE: /api/products/{id}
         group.MapDelete("/{id:guid}", async (

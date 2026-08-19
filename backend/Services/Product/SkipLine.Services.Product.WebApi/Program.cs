@@ -8,21 +8,18 @@ using SkipLine.Services.Product.WebApi.Endpoints;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddHealthChecks()
-    .AddNpgSql(builder.Configuration.GetConnectionString("DefaultConnection")!);
-
-
-
-// Serilog config ayarları
+// 1. Serilog Konfigürasyonu
 Log.Logger = new LoggerConfiguration()
-    .ReadFrom.Configuration(builder.Configuration) // appsettings.json'dan okur
+    .ReadFrom.Configuration(builder.Configuration)
     .Enrich.FromLogContext()
-    .WriteTo.Console() // Konsola renklendirilmiş log basar
+    .WriteTo.Console()
     .CreateLogger();
 
-// 2. .NET host'una Serilog'u varsayılan logger olarak tanıt
 builder.Host.UseSerilog();
 
+// 2. Servis Kayıtları (DI)
+builder.Services.AddHealthChecks()
+    .AddNpgSql(builder.Configuration.GetConnectionString("DefaultConnection")!);
 
 builder.Services.AddApplicationServices();
 builder.Services.AddInfrastructureServices(builder.Configuration);
@@ -41,20 +38,18 @@ builder.Services.AddRateLimiter(options =>
     });
 });
 
-
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
 builder.Services.AddOpenApi();
 
 var app = builder.Build();
 
-app.MapHealthChecks("/healthz");
+// 3. HTTP Request Pipeline (Sıralama Önemlidir)
 
+// Tüm pipeline'daki hataları yakalamak için EN ÜSTTE olmalı
 app.UseExceptionHandler();
 
+// Istek kayıtlarını düzgün loglamak için
 app.UseSerilogRequestLogging();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
@@ -62,5 +57,13 @@ if (app.Environment.IsDevelopment())
 
 app.UseHttpsRedirection();
 
+// 🌟 EKLENDİ: Rate Limiter Middleware
+app.UseRateLimiter();
+
+// Health check uç noktası
+app.MapHealthChecks("/healthz");
+
+// Minimal API Endpoint'leri
 app.MapProductEndpoints();
+
 app.Run();
