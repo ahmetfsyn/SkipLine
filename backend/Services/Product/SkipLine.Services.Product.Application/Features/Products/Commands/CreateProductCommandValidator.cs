@@ -17,6 +17,8 @@ namespace SkipLine.Services.Product.Application.Features.Products.Commands
 
             RuleFor(x => x.Stock)
                 .GreaterThanOrEqualTo(0).WithMessage("Stok miktarı negatif olamaz.");
+
+            RuleFor(x => x.Barcode).NotEmpty().WithMessage("Barcode bilgisi boş olamaz");
         }
     }
 }

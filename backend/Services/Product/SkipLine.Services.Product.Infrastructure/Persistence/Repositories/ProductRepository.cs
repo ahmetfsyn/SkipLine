@@ -2,6 +2,7 @@
 
 using Microsoft.EntityFrameworkCore;
 using SkipLine.Services.Product.Domain.Products;
+using SkipLine.Services.Product.Domain.Products.ValueObjects;
 
 namespace SkipLine.Services.Product.Infrastructure.Persistence.Repositories
 {
@@ -36,6 +37,11 @@ SkipLineDbContext context
 
             return context.Products.AsQueryable().AsNoTracking();
 
+        }
+
+        public async Task<Domain.Products.Product?> GetByBarcodeAsync(Barcode barcode, CancellationToken cancellationToken = default)
+        {
+            return await context.Products.FirstOrDefaultAsync(x => x.Barcode == barcode, cancellationToken: cancellationToken);
         }
 
         public async Task<Domain.Products.Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default)
