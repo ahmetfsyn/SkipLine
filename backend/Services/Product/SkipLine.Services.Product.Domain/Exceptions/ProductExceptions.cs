@@ -1,5 +1,7 @@
 
 
+using SkipLine.Services.Product.Domain.Products.ValueObjects;
+
 namespace SkipLine.Services.Product.Domain.Exceptions
 {
 
@@ -15,6 +17,10 @@ namespace SkipLine.Services.Product.Domain.Exceptions
     {
         public ProductNotFoundException(Guid productId)
           : base($"'{productId}' ID'li ürün bulunamadı.", 404)
+        {
+        }
+
+        public ProductNotFoundException(Barcode barcode) : base($"'{barcode.Value}' barkodlu ürün bulunamadı.", 404)
         {
         }
 

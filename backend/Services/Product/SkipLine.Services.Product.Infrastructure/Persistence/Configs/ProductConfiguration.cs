@@ -1,38 +1,60 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using SkipLine.Services.Product.Domain.Products.ValueObjects;
 
-namespace SkipLine.Services.Product.Infrastructure.Persistence.Configs
+namespace SkipLine.Services.Product.Infrastructure.Persistence.Configs;
+
+public class ProductConfiguration : IEntityTypeConfiguration<Domain.Products.Product>
 {
-    public class ProductConfiguration : IEntityTypeConfiguration<Domain.Products.Product>
+    public void Configure(EntityTypeBuilder<Domain.Products.Product> builder)
     {
-        public void Configure(EntityTypeBuilder<Domain.Products.Product> builder)
-        {
-            builder.ToTable("Products");
+        // Tablo adı PostgreSQL standartlarına uygun (snake_case)
+        builder.ToTable("products");
 
-            // Primary Key
-            builder.HasKey(p => p.Id);
+        // Primary Key & BaseEntity Alanları
+        builder.HasKey(p => p.Id);
+        builder.Property(p => p.Id)
+            .HasColumnName("id");
 
-            // Name Kolonu
-            builder.Property(p => p.Name)
-                .IsRequired()
-                .HasMaxLength(200);
+        builder.Property(p => p.CreatedAt)
+            .HasColumnName("created_at")
+            .IsRequired();
 
-            // Price Kolonu (PostgreSQL numeric/decimal hassasiyeti)
-            builder.Property(p => p.Price)
-                .IsRequired()
-                .HasColumnType("decimal(18,2)");
+        builder.Property(p => p.UpdatedAt)
+            .HasColumnName("updated_at");
 
-            // Stock Kolonu
-            builder.Property(p => p.Stock)
-                .IsRequired();
+        // Name Kolonu
+        builder.Property(p => p.Name)
+            .HasColumnName("name")
+            .IsRequired()
+            .HasMaxLength(200);
 
-            // Performans İçin İndeks (Ürün ismine göre aramalarda)
-            builder.HasIndex(p => p.Name)
-                .IsUnique();
-        }
+        // Price Kolonu (PostgreSQL numeric)
+        builder.Property(p => p.Price)
+            .HasColumnName("price")
+            .IsRequired()
+            .HasColumnType("numeric(18,2)");
+
+        // Stock Kolonu
+        builder.Property(p => p.Stock)
+            .HasColumnName("stock")
+            .IsRequired();
+
+        // Barcode Value Object Conversion
+        builder.Property(p => p.Barcode)
+            .HasConversion(
+                barcode => barcode.Value,
+                value => Barcode.Create(value))
+            .HasColumnName("barcode")
+            .HasMaxLength(50)
+            .IsRequired();
+
+        // PostgreSQL İndeksleri
+        builder.HasIndex(p => p.Barcode)
+            .IsUnique()
+            .HasDatabaseName("ix_products_barcode");
+
+        builder.HasIndex(p => p.Name)
+            .HasDatabaseName("ix_products_name");
     }
 }

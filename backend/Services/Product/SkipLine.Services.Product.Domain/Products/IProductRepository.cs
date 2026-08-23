@@ -1,10 +1,14 @@
 
 
+using SkipLine.Services.Product.Domain.Products.ValueObjects;
+
 namespace SkipLine.Services.Product.Domain.Products
 {
     public interface IProductRepository
     {
         Task<Product?> GetByIdAsync(Guid id, CancellationToken cancellationToken = default);
+
+        Task<Product?> GetByBarcodeAsync(Barcode barcode, CancellationToken cancellationToken = default);
 
         IQueryable<Product> GetAllAsNoTracking();
 

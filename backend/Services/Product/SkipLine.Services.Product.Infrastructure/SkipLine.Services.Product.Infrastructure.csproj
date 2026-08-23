@@ -17,6 +17,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\SkipLine.Services.Product.Domain\SkipLine.Services.Product.Domain.csproj" />
+    <ProjectReference Include="..\SkipLine.Services.Product.Application\SkipLine.Services.Product.Application.csproj" />
   </ItemGroup>
 
 </Project>
